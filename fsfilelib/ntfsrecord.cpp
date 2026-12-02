@@ -392,7 +392,6 @@ static int _GetAttribute_IndexRoot(CNtfsSpecialFileItemList *pFileList,INDEX_ROO
 	PUCHAR p = (PUCHAR)pIndexRoot;
 
 	p += sizeof(INDEX_ROOT);
-	p += sizeof(INDEX_HEADER);
 
 	INDEX_ENTRY *pEntry = (INDEX_ENTRY *)p;
 
@@ -454,16 +453,13 @@ static int _GetAttribute_IndexAllocation(HANDLE hVolume,LONGLONG FileId,CNtfsSpe
 	//
 	if( Status == NO_ERROR && pBuffer != NULL )
 	{
-		PUCHAR pIndexAlloc = (PUCHAR)pBuffer;
-
-		if( RtlEqualMemory(((INDEX_ALLOCATION *)pIndexAlloc)->MultiSectorHeader.Signature,"INDX",4) ) // 'INDX' 49 4e 44 58
+		INDEX_ALLOCATION *pIndexAlloc = (INDEX_ALLOCATION *)pBuffer;
+		if( RtlEqualMemory(pIndexAlloc->MultiSectorHeader.Signature,"INDX",4) ) // 'INDX' 49 4e 44 58
 		{
-			pIndexAlloc += sizeof(INDEX_ALLOCATION);
-			pIndexAlloc += ((INDEX_HEADER*)pIndexAlloc)->FirstIndexEntry;
-
-			_GetAttribute_EnumIndexEntry(pFileList,(INDEX_ENTRY*)pIndexAlloc);
+			INDEX_HEADER *pIndexHeader = &pIndexAlloc->IndexHeader;
+			INDEX_ENTRY *pIndexEntry = (INDEX_ENTRY *)_ADDOFFSET(pIndexHeader,pIndexHeader->FirstIndexEntry);
+			_GetAttribute_EnumIndexEntry(pFileList,pIndexEntry);
 		}
-
 		_SafeMemFree(pBuffer);
 	}
 
