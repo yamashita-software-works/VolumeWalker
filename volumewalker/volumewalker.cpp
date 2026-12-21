@@ -1939,9 +1939,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 				case ID_FILE_FILELIST:
 					OpenConsole(hWnd,VOLUME_CONSOLE_VOLUMEFILES);
 					break;
-//				case ID_FILE_DATETIME:
-//					OpenConsole(hWnd,VOLUME_CONSOLE_VOLUMEFILES_DATETIME);
-//					break;
 				case ID_FILE_CLOSE:
 					CloseConsole();
 					break;

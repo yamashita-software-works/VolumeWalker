@@ -20,9 +20,9 @@
 #include "launchpad.h"
 
 enum {
-_PAGE_APPLAUNCH=0,
-_PAGE_MAX,
-_PAGE_BLANK_ITEM,
+_PAGE_LPD_APPLAUNCH=0,
+_PAGE_LPD_MAX,
+_PAGE_LPD_BLANK_ITEM,
 };
 
 typedef struct _LAUNCHPAD_PARAM
@@ -51,7 +51,7 @@ struct CLaunchPadWindow : public CDialogWindow
 	HWND m_hWndTree;
 
 	CLaunchPadPage *m_pCtrlPane;
-	CLaunchPadPage *m_page[_PAGE_MAX];
+	CLaunchPadPage *m_page[_PAGE_LPD_MAX];
 
 	CLaunchPadWindow(int mode=CDialogWindow::Modal)
 	{
@@ -96,10 +96,10 @@ struct CLaunchPadWindow : public CDialogWindow
 		{
 			switch( idPages[i] )
 			{
-				case _PAGE_APPLAUNCH:
+				case _PAGE_LPD_APPLAUNCH:
 					tvi.itemex.pszText = L"External Tools";
 					break;
-				case _PAGE_BLANK_ITEM:
+				case _PAGE_LPD_BLANK_ITEM:
 					InsertBlank(TVI_ROOT,tvi.hInsertAfter);
 					continue;
 			}
@@ -115,7 +115,7 @@ struct CLaunchPadWindow : public CDialogWindow
 		tvi.hParent =  TVI_ROOT;
 		tvi.itemex.mask = TVIF_TEXT|TVIF_IMAGE|TVIF_PARAM|TVIF_INTEGRAL;
 		tvi.itemex.pszText = L"";
-		tvi.itemex.lParam = (LPARAM)_PAGE_BLANK_ITEM;
+		tvi.itemex.lParam = (LPARAM)_PAGE_LPD_BLANK_ITEM;
 		tvi.itemex.iImage = tvi.itemex.iExpandedImage = I_IMAGENONE;
 		tvi.itemex.iIntegral = 2;  // blank line height
 		tvi.itemex.uStateEx = 0;
@@ -163,7 +163,7 @@ struct CLaunchPadWindow : public CDialogWindow
 		{
 			switch( page )
 			{
-				case _PAGE_APPLAUNCH:
+				case _PAGE_LPD_APPLAUNCH:
 					pNewPane = static_cast<CLaunchPadPage*>(new CAppLaunchPage);
 					break;
 			}
@@ -309,7 +309,7 @@ struct CLaunchPadWindow : public CDialogWindow
 		tvht.hItem = NULL;
 		HTREEITEM hItem = TreeView_HitTest(m_hWndTree,&tvht);
 		UINT ItemType = (UINT)TreeView_GetItemData(m_hWndTree,hItem);
-		if( ItemType == _PAGE_BLANK_ITEM )
+		if( ItemType == _PAGE_LPD_BLANK_ITEM )
 		{
 			SetCursor( LoadCursor(NULL,IDC_ARROW) );
 			return 1;
@@ -371,7 +371,7 @@ struct CLaunchPadWindow : public CDialogWindow
 			return CDRF_NOTIFYITEMDRAW;
 
 		UINT ItemType = (UINT)pcd->nmcd.lItemlParam;
-		if( ItemType != _PAGE_BLANK_ITEM )
+		if( ItemType != _PAGE_LPD_BLANK_ITEM )
 			return CDRF_DODEFAULT;
 
 		if( pcd->nmcd.dwDrawStage == CDDS_ITEMPREPAINT )
@@ -500,10 +500,10 @@ LaunchPadDialog(
 
 	switch( ToolPadType )
 	{
-		case LPAD_TYPE_ALL:
+		case LPAD_TYPE_STANDARD:
 		{
 			pParam->page_count = 0;
-			pParam->pages[ pParam->page_count++ ] = _PAGE_APPLAUNCH;
+			pParam->pages[ pParam->page_count++ ] = _PAGE_LPD_APPLAUNCH;
 			break;
 		}
 		default:

@@ -238,7 +238,7 @@ namespace CommandHandler
 			(FARPROC&)pfnLaunchPadDialog = GetProcAddress(hModule,"LaunchPadDialog");
 			if( pfnLaunchPadDialog )
 			{
-				pfnLaunchPadDialog(hWnd,LPD_PAGE_APPLAUNCH,LPAD_TYPE_ALL,nullptr);
+				pfnLaunchPadDialog(hWnd,LPD_PAGE_APPLAUNCH,LPAD_TYPE_STANDARD,nullptr);
 			}
 			FreeLibrary(hModule);
 		}
